@@ -221,21 +221,6 @@
     @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   }
 
-  .skill { cursor: pointer; }
-  .skill.sel { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
-  .skill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .skill-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-  .skill-links[hidden] { display: none; }
-  .sl-title { font-size: .86rem; color: var(--muted); margin-right: 4px; }
-  .sl-chip { font: inherit; font-size: .84rem; font-weight: 600; color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-  .sl-chip:hover, .sl-chip:focus-visible { background: var(--accent); color: #fff; }
-  .card.flash { box-shadow: 0 0 0 3px var(--accent); }
-  @media (prefers-reduced-motion: no-preference) {
-    .skill-links:not([hidden]) { animation: pop .3s ease; }
-    .card.flash { animation: flashring 2.2s ease; }
-    @keyframes flashring { 0%, 70% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
-  }
-
   .edu-item p.courses { font-size: .72rem; line-height: 1.55; color: var(--muted); margin-top: 8px; }
   .edu-item p.courses b { color: var(--text); font-weight: 600; }
 
@@ -328,9 +313,13 @@
         <div class="skill" data-cat="languages"><strong>Python</strong></div>
         <div class="skill" data-cat="machine-learning"><strong>PyTorch</strong></div>
         <div class="skill" data-cat="machine-learning"><strong>scikit-learn</strong></div>
+        <div class="skill" data-cat="machine-learning"><strong>XGBoost</strong></div>
         <div class="skill" data-cat="machine-learning"><strong>pandas</strong></div>
+        <div class="skill" data-cat="machine-learning"><strong>LLMs (Ollama)</strong></div>
+        <div class="skill" data-cat="machine-learning"><strong>BM25 retrieval</strong></div>
         <div class="skill" data-cat="languages"><strong>SQL</strong></div>
         <div class="skill" data-cat="engineering-practice"><strong>FastAPI</strong></div>
+        <div class="skill" data-cat="engineering-practice"><strong>Streamlit</strong></div>
         <div class="skill" data-cat="data-and-cloud"><strong>Docker</strong></div>
         <div class="skill" data-cat="data-and-cloud"><strong>AWS EC2</strong></div>
         <div class="skill" data-cat="data-and-cloud"><strong>AWS S3</strong></div>
@@ -341,17 +330,23 @@
         <div class="skill" data-cat="languages"><strong>C++</strong></div>
         <div class="skill" data-cat="languages"><strong>Java</strong></div>
         <div class="skill" data-cat="data-and-cloud"><strong>PostgreSQL</strong></div>
+        <div class="skill" data-cat="data-and-cloud"><strong>MySQL</strong></div>
+        <div class="skill" data-cat="data-and-cloud"><strong>Neo4j</strong></div>
         <div class="skill" data-cat="data-and-cloud"><strong>MongoDB</strong></div>
         <div class="skill" data-cat="machine-learning"><strong>FaceNet</strong></div>
         <div class="skill" data-cat="machine-learning"><strong>MTCNN</strong></div>
         <div class="skill" data-cat="data-and-cloud"><strong>Hadoop and MapReduce</strong></div>
         <div class="skill" data-cat="data-and-cloud"><strong>IoT Greengrass</strong></div>
+        <div class="skill" data-cat="data-and-cloud"><strong>MQTT</strong></div>
         <div class="skill" data-cat="languages"><strong>Kotlin</strong></div>
+        <div class="skill" data-cat="languages"><strong>Clingo (ASP)</strong></div>
         <div class="skill" data-cat="mobile"><strong>Android</strong></div>
         <div class="skill" data-cat="mobile"><strong>Jetpack Compose</strong></div>
+        <div class="skill" data-cat="mobile"><strong>Flutter</strong></div>
         <div class="skill" data-cat="mobile"><strong>MVVM</strong></div>
         <div class="skill" data-cat="engineering-practice"><strong>Agile and Scrum</strong></div>
         <div class="skill" data-cat="engineering-practice"><strong>Javalin</strong></div>
+        <div class="skill" data-cat="engineering-practice"><strong>Node.js</strong></div>
         <div class="skill" data-cat="engineering-practice"><strong>JUnit 5</strong></div>
         <div class="skill" data-cat="engineering-practice"><strong>UML</strong></div>
         <div class="skill" data-cat="systems"><strong>CMake</strong></div>
@@ -381,29 +376,26 @@
         </div>
       </div>
       <div class="rows" id="rows" tabindex="0" aria-label="Projects, scroll sideways">
-        <article class="card" data-c="featured">
-          <div class="card-top"><h3 class="card-title">Limit Order Book Matching Engine</h3><span class="metric"><b>9.56M</b>orders per second</span></div>
+<article class="card" data-c="featured data">
+          <div class="card-top"><h3 class="card-title">Insurance Document QA with Knowledge Graphs</h3><span class="metric"><b>1.000</b>recall@5, hybrid retrieval</span></div>
           <div class="card-body">
-            <p>A price-time priority matching engine modeled on how real exchanges work, built to be fast and to stay memory safe while doing it.</p>
-            <ul class="chips"><li>C++</li><li>CMake</li><li>ASan</li><li>UBSan</li><li>Custom allocators</li></ul>
+            <p>Turns scanned and digital insurance PDFs into a knowledge graph and answers questions with a quote from a source page, or refuses when the documents don't support an answer.</p>
+            <ul class="chips"><li>Python</li><li>FastAPI</li><li>Neo4j</li><li>BM25</li><li>Ollama</li></ul>
             <details>
               <summary>Technical details</summary>
               <ul>
-                <li>Cancels an order in constant time by caching real <code>std::map</code> iterators in a custom <code>LevelHandle</code> union, which avoids a logarithmic re-descent into the book.</li>
-                <li>Wrote <code>MemoryPool&lt;T&gt;</code>, a slab allocator with an intrusive free list. Allocation took 1.0 ns against 20.5 ns for <code>std::list</code>.</li>
-                <li>Replaced 8-byte pointers with 4-byte pool indices in an intrusive doubly linked order queue, lifting throughput from about 8.8M to 9.56M orders per second.</li>
-                <li>Prices are <code>int64</code> ticks, never floating point, so rounding error cannot creep into matching.</li>
-                <li>Found that the compiler was eliminating dead code in a micro-benchmark, then replaced it with a high-churn traversal that measures real work.</li>
+                <li>Merged BM25, dense MiniLM search and a Neo4j graph retriever with Reciprocal Rank Fusion, tuned on development questions only and tested once after freezing.</li>
+                <li>Used Qwen 2.5 7B through Ollama with structured JSON output. An answer is returned only if its quote appears in the cited text and every number in it appears in the quote.</li>
+                <li>Built a FastAPI demo with a single static page that shows a checked answer or a clear "not in the documents" refusal.</li>
               </ul>
               <dl class="spec">
-                <div><dt>Throughput</dt><dd>9.56M orders/sec</dd></div>
-                <div><dt>Cancel latency</dt><dd>~350–440 ns</dd></div>
-                <div><dt>Allocation speedup</dt><dd>21.2×</dd></div>
-                <div><dt>Test suite</dt><dd>37 cases</dd></div>
-                <div><dt>Sanitizer errors</dt><dd>0</dd></div>
+                <div><dt>Team size</dt><dd>4</dd></div>
+                <div><dt>Eval questions</dt><dd>68</dd></div>
+                <div><dt>Unanswerable declined</dt><dd>6 of 7</dd></div>
+                <div><dt>Median latency</dt><dd>13.8 s</dd></div>
               </dl>
             </details>
-            <a class="textlink" href="https://github.com/Jghori1/limit-order-book" target="_blank" rel="noopener">github.com/Jghori1/limit-order-book →</a>
+            <a class="textlink" href="https://github.com/tylertaz/group32-pdf-ocr" target="_blank" rel="noopener">github.com/tylertaz/group32-pdf-ocr →</a>
           </div>
         </article>
 
@@ -433,6 +425,29 @@
           </div>
         </article>
 
+        <article class="card" data-c="featured data">
+          <div class="card-top"><h3 class="card-title">FairScholar: Fairness-Aware Scholarship Ranking</h3><span class="metric"><b>0.95–0.99</b>disparate impact with quotas</span></div>
+          <div class="card-body">
+            <p>Audits and reduces gender bias in machine learning models that rank scholarship candidates.</p>
+            <ul class="chips"><li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>Streamlit</li></ul>
+            <details>
+              <summary>Technical details</summary>
+              <ul>
+                <li>Wrote the bias metrics module: per-group selection and true-positive rates, demographic parity gap, disparate impact, equal opportunity, equalized odds and top-K representation, with bootstrap confidence intervals.</li>
+                <li>Baseline models selected women at only 35–39% of men's rate. Group quotas raised disparate impact to 0.95–0.99 with no AUC loss.</li>
+                <li>Reported uncertainty honestly: a gap seen on a 29-student test set vanished under cross-validation on 116 students.</li>
+              </ul>
+              <dl class="spec">
+                <div><dt>Team size</dt><dd>5</dd></div>
+                <div><dt>Students</dt><dd>145</dd></div>
+                <div><dt>Best CV AUC</dt><dd>0.873</dd></div>
+                <div><dt>Baseline disparate impact</dt><dd>0.35–0.39</dd></div>
+              </dl>
+            </details>
+            <a class="textlink" href="https://github.com/tirth1263/cse575-group-19-fairscholar" target="_blank" rel="noopener">github.com/tirth1263/cse575-group-19-fairscholar →</a>
+          </div>
+        </article>
+
         <article class="card" data-c="featured">
           <div class="card-top"><h3 class="card-title">Elastic Face Recognition: IaaS to Serverless to Edge</h3><span class="metric"><b>0 → 15</b>EC2 instances, autoscaled</span></div>
           <div class="card-body">
@@ -452,6 +467,85 @@
                 <div><dt>Deployment models</dt><dd>3</dd></div>
               </dl>
             </details>
+          </div>
+        </article>
+
+        <article class="card" data-c="featured">
+          <div class="card-top"><h3 class="card-title">Limit Order Book Matching Engine</h3><span class="metric"><b>9.56M</b>orders per second</span></div>
+          <div class="card-body">
+            <p>A price-time priority matching engine modeled on how real exchanges work, built to be fast and to stay memory safe while doing it.</p>
+            <ul class="chips"><li>C++</li><li>CMake</li><li>ASan</li><li>UBSan</li><li>Custom allocators</li></ul>
+            <details>
+              <summary>Technical details</summary>
+              <ul>
+                <li>Cancels an order in constant time by caching real <code>std::map</code> iterators in a custom <code>LevelHandle</code> union, which avoids a logarithmic re-descent into the book.</li>
+                <li>Wrote <code>MemoryPool&lt;T&gt;</code>, a slab allocator with an intrusive free list. Allocation took 1.0 ns against 20.5 ns for <code>std::list</code>.</li>
+                <li>Replaced 8-byte pointers with 4-byte pool indices in an intrusive doubly linked order queue, lifting throughput from about 8.8M to 9.56M orders per second.</li>
+                <li>Prices are <code>int64</code> ticks, never floating point, so rounding error cannot creep into matching.</li>
+                <li>Found that the compiler was eliminating dead code in a micro-benchmark, then replaced it with a high-churn traversal that measures real work.</li>
+              </ul>
+              <dl class="spec">
+                <div><dt>Throughput</dt><dd>9.56M orders/sec</dd></div>
+                <div><dt>Cancel latency</dt><dd>~350–440 ns</dd></div>
+                <div><dt>Allocation speedup</dt><dd>21.2×</dd></div>
+                <div><dt>Test suite</dt><dd>37 cases</dd></div>
+                <div><dt>Sanitizer errors</dt><dd>0</dd></div>
+              </dl>
+            </details>
+            <a class="textlink" href="https://github.com/Jghori1/limit-order-book" target="_blank" rel="noopener">github.com/Jghori1/limit-order-book →</a>
+          </div>
+        </article>
+
+        <article class="card" data-c="software">
+          <div class="card-top"><h3 class="card-title">House Reconfiguration with Answer Set Programming</h3><span class="metric"><b>14–360×</b>faster with core-guided solving</span></div>
+          <div class="card-body">
+            <p>Models repairing a legacy house at minimum cost in Clingo, with an independent verifier and a brute-force check.</p>
+            <ul class="chips"><li>Clingo</li><li>Answer Set Programming</li><li>Python</li></ul>
+            <details>
+              <summary>Technical details</summary>
+              <ul>
+                <li>Wrote a generate, define, test and optimize encoding with choice rules, hard constraints and weighted minimization.</li>
+                <li>Symmetry breaking took some instances from over 120 seconds to under 0.5 seconds.</li>
+                <li>Checked results with an independent Python verifier, and a brute-force search on a small instance matched Clingo's optimum.</li>
+              </ul>
+              <dl class="spec">
+                <div><dt>Solver</dt><dd>Clingo</dd></div>
+                <div><dt>Verifier runs</dt><dd>All pass</dd></div>
+                <div><dt>Largest instance</dt><dd>Optimal in 12.9 s</dd></div>
+              </dl>
+            </details>
+          </div>
+        </article>
+
+        <article class="card" data-c="data">
+          <div class="card-top"><h3 class="card-title">NYC Taxi Spatial Analysis</h3></div>
+          <div class="card-body">
+            <p>Distributed range queries and spatial joins over NYC taxi pickup and drop-off data, run with Spark SQL in a Docker environment.</p>
+            <ul class="chips"><li>Apache Spark</li><li>Spark SQL</li><li>Docker</li></ul>
+          </div>
+        </article>
+
+        <article class="card" data-c="data">
+          <div class="card-top"><h3 class="card-title">Large-Scale Reddit Data Pipeline</h3></div>
+          <div class="card-body">
+            <p>Designed a schema and loaded a real Reddit dataset of submissions, comments, authors and subreddits into PostgreSQL, then wrote optimized aggregation and join queries over the large table.</p>
+            <ul class="chips"><li>PostgreSQL</li><li>SQL</li></ul>
+          </div>
+        </article>
+
+        <article class="card" data-c="data">
+          <div class="card-top"><h3 class="card-title">MapReduce and Distributed Queries</h3></div>
+          <div class="card-body">
+            <p>Implemented classic MapReduce programs such as word count, large aggregations and distributed joins, and studied how queries split across machines. The focus was on splitting, mapping and reducing data without losing correctness.</p>
+            <ul class="chips"><li>MapReduce</li><li>Hadoop concepts</li><li>Distributed joins</li></ul>
+          </div>
+        </article>
+
+        <article class="card" data-c="software data">
+          <div class="card-top"><h3 class="card-title">Effort Logger Analysis</h3></div>
+          <div class="card-body">
+            <p>Collecting, analyzing and displaying effort data, and where existing effort-logging tools fall short at enterprise scale. It showed how historical data and measurement choices change estimation quality.</p>
+            <ul class="chips"><li>Data-driven estimation</li><li>Statistical reasoning</li></ul>
           </div>
         </article>
 
@@ -481,62 +575,6 @@
         </article>
 
         <article class="card" data-c="data">
-          <div class="card-top"><h3 class="card-title">NYC Taxi Spatial Analysis</h3></div>
-          <div class="card-body">
-            <p>Distributed range queries and spatial joins over NYC taxi pickup and drop-off data, run with Spark SQL in a Docker environment. CSE 511, Data Processing at Scale.</p>
-            <ul class="chips"><li>Apache Spark</li><li>Spark SQL</li><li>Docker</li></ul>
-          </div>
-        </article>
-
-        <article class="card" data-c="data">
-          <div class="card-top"><h3 class="card-title">Large-Scale Reddit Data Pipeline</h3></div>
-          <div class="card-body">
-            <p>Designed a schema and loaded a real Reddit dataset of submissions, comments, authors and subreddits into PostgreSQL, then wrote optimized aggregation and join queries over the large table.</p>
-            <ul class="chips"><li>PostgreSQL</li><li>SQL</li></ul>
-          </div>
-        </article>
-
-        <article class="card" data-c="software">
-          <div class="card-top"><h3 class="card-title">Agile Requirement Management System</h3></div>
-          <div class="card-body">
-            <p>A team-built, three-tier Scrum tool for managing projects, sprints and tasks across Scrum Master, Product Owner and Developer roles. I contributed to a requirements spec with more than 100 requirements.</p>
-            <ul class="chips"><li>Java</li><li>Javalin</li><li>MySQL</li><li>JDBC</li><li>JUnit 5</li><li>Figma</li></ul>
-          </div>
-        </article>
-
-        <article class="card" data-c="security">
-          <div class="card-top"><h3 class="card-title">Cryptographic Engineering Challenges</h3></div>
-          <div class="card-body">
-            <p>Hands-on pwn.college work in CSE 539, Applied Cryptography: attacking weak block cipher modes, padding oracles and hash constructions to recover plaintexts and keys.</p>
-            <ul class="chips"><li>AES</li><li>SHA-256</li><li>HMAC</li><li>Padding oracles</li></ul>
-          </div>
-        </article>
-
-        <article class="card" data-c="software">
-          <div class="card-top"><h3 class="card-title">Planning Poker Aide</h3></div>
-          <div class="card-body">
-            <p>A team requirements and architecture project for a Planning Poker product aimed at enterprise-scale development, using SAFe 6.0. We derived functional and non-functional requirements, architecture choices and trade-offs.</p>
-            <ul class="chips"><li>SAFe 6.0</li><li>UML</li><li>Use cases</li><li>Traceability</li><li>RBAC</li></ul>
-          </div>
-        </article>
-
-        <article class="card" data-c="software data">
-          <div class="card-top"><h3 class="card-title">Effort Logger Analysis</h3></div>
-          <div class="card-body">
-            <p>An individual project on collecting, analyzing and displaying effort data, and on where existing effort-logging tools fall short at enterprise scale. It showed how historical data and measurement choices change estimation quality.</p>
-            <ul class="chips"><li>Data-driven estimation</li><li>Statistical reasoning</li></ul>
-          </div>
-        </article>
-
-        <article class="card" data-c="data">
-          <div class="card-top"><h3 class="card-title">MapReduce and Distributed Queries</h3></div>
-          <div class="card-body">
-            <p>Implemented classic MapReduce programs such as word count, large aggregations and distributed joins, and studied how queries split across machines. The focus was on splitting, mapping and reducing data without losing correctness.</p>
-            <ul class="chips"><li>MapReduce</li><li>Hadoop concepts</li><li>Distributed joins</li></ul>
-          </div>
-        </article>
-
-        <article class="card" data-c="data">
           <div class="card-top"><h3 class="card-title">Blooming Database</h3></div>
           <div class="card-body">
             <p>A relational schema for a store selling flowers, cakes and chocolates, with eight tables covering customers, orders, shopping carts, payments and products. Queries use inner joins, CTEs and subqueries.</p>
@@ -544,11 +582,35 @@
           </div>
         </article>
 
+        <article class="card" data-c="software">
+          <div class="card-top"><h3 class="card-title">Agile Requirement Management System</h3></div>
+          <div class="card-body">
+            <p>A three-tier Scrum tool for managing projects, sprints and tasks across Scrum Master, Product Owner and Developer roles.</p>
+            <ul class="chips"><li>Java</li><li>Javalin</li><li>MySQL</li><li>JDBC</li><li>JUnit 5</li><li>Figma</li></ul>
+          </div>
+        </article>
+
+        <article class="card" data-c="software">
+          <div class="card-top"><h3 class="card-title">Planning Poker Aide</h3></div>
+          <div class="card-body">
+            <p>Requirements and architecture for a Planning Poker product aimed at enterprise-scale development, using SAFe 6.0, covering functional and non-functional requirements, architecture choices and trade-offs.</p>
+            <ul class="chips"><li>SAFe 6.0</li><li>UML</li><li>Use cases</li><li>Traceability</li><li>RBAC</li></ul>
+          </div>
+        </article>
+
         <article class="card" data-c="mobile software">
           <div class="card-top"><h3 class="card-title">Part-Time Job Finder</h3></div>
           <div class="card-body">
-            <p>A two-person undergraduate team project with separate panels for job seekers and recruiters. I worked on the frontend. The app is built in Flutter on a Node.js and Express backend with MongoDB.</p>
+            <p>A part-time job app with separate panels for job seekers and recruiters, built in Flutter on a Node.js and Express backend with MongoDB.</p>
             <ul class="chips"><li>Flutter</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
+          </div>
+        </article>
+
+        <article class="card" data-c="security">
+          <div class="card-top"><h3 class="card-title">Cryptographic Engineering Challenges</h3></div>
+          <div class="card-body">
+            <p>Hands-on pwn.college challenges: attacking weak block cipher modes, padding oracles and hash constructions to recover plaintexts and keys.</p>
+            <ul class="chips"><li>AES</li><li>SHA-256</li><li>HMAC</li><li>Padding oracles</li></ul>
           </div>
         </article>
       </div>
@@ -559,11 +621,23 @@
     <div class="titlebar"><h2>Experience</h2></div>
     <div class="win-body">
       <div class="job">
+        <div class="job-side"><h3>Office Assistant</h3><p class="org">Arizona State University, USA</p><div class="when">Feb 2026 – Present</div></div>
+        <div>
+          <ul>
+            <li>Designed an Excel spreadsheet tracking 250+ office purchase items, improving inventory visibility and supporting reorder planning.</li>
+            <li>Streamlined 10 recurring purchasing workflows by creating reusable purchase request templates, improving consistency.</li>
+            <li>Serve as the primary point of contact for the Director’s Office, handling ~30 visitors and calls per day, plus mail, in a fast-paced administrative setting.</li>
+            <li>Perform data entry, filing, and document preparation, keeping accurate records and handling sensitive information with discretion.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
         <div class="job-side"><h3>Software Development Intern</h3><p class="org">Escrow Infotech</p><div class="when">Dec 2023 – Apr 2024</div></div>
         <div>
           <ul>
             <li>Built the BabyCam Android prototype on my own, from concept to a working release, in Kotlin with MVVM and Jetpack Compose.</li>
             <li>Connected two devices peer to peer over Wi-Fi Direct, with device discovery, live video streaming over UDP sockets, and recording to local storage.</li>
+            <li>Handled camera, location and storage permission requests with error handling for denied permissions, and designed a clean server shutdown so disconnecting never crashes the app.</li>
             <li>Tested across Android devices and helped the wider team find bugs before release.</li>
           </ul>
         </div>
@@ -579,13 +653,13 @@
           <div class="edu-item">
             <h4>MS, Computer Science</h4>
             <p class="school">Arizona State University, USA</p>
-            <p class="meta">2025–2027 · GPA 3.78</p>
-            <p class="courses">Advanced Data Structures and Algorithms, Foundations of Software Engineering, Software Requirements and Specifications, Data Processing at Scale, Cloud Computing, App Development and Security.</p>
+            <p class="meta">Aug 2025 – May 2027 · GPA 3.78</p>
+            <p class="courses">Advanced Data Structures and Algorithms, Foundations of Software Engineering, Software Requirements and Specifications, Data Processing at Scale, Cloud Computing, App Development and Security, Knowledge Representation and Reasoning, Statistical Machine Learning, Semantic Web Mining.</p>
           </div>
           <div class="edu-item">
             <h4>B.Tech, Information Technology</h4>
             <p class="school">Dharmsinh Desai University, India</p>
-            <p class="meta">2020–2024 · GPA 3.67</p>
+            <p class="meta">Mar 2020 – May 2024 · GPA 3.67</p>
             <p class="courses">Data Analysis and Information Extraction, Knowledge Systems, Data Structures and Algorithms, Design and Analysis of Algorithm, DBMS, Distributed Computing.</p>
           </div>
         </div>
@@ -709,19 +783,19 @@
   (function () {
     var grid = document.getElementById('skill-grid'), rows = document.getElementById('rows');
     if (!grid || !rows) return;
-    var P = { lob: 'Limit Order Book', size: 'Size & Fit', face: 'Elastic Face', baby: 'BabyCam', taxi: 'NYC Taxi', reddit: 'Reddit', agile: 'Agile Requirement', plan: 'Planning Poker', mapr: 'MapReduce and Distributed Queries', bloom: 'Blooming Database', job: 'Part-Time Job Finder' };
+    var P = { lob: 'Limit Order Book', size: 'Size & Fit', face: 'Elastic Face', baby: 'BabyCam', taxi: 'NYC Taxi', fair: 'FairScholar', qa: 'Insurance Document QA', hrp: 'House Reconfiguration', reddit: 'Reddit', agile: 'Agile Requirement', plan: 'Planning Poker', mapr: 'MapReduce and Distributed Queries', bloom: 'Blooming Database', job: 'Part-Time Job Finder' };
     var M = {
-      'C++': ['lob'], 'Python': ['size', 'face'], 'Java': ['agile'], 'Kotlin': ['baby'], 'SQL': ['reddit', 'bloom', 'taxi'],
-      'PyTorch': ['face'], 'scikit-learn': ['size'], 'pandas': ['size'], 'MTCNN': ['face'], 'FaceNet': ['face'],
+      'C++': ['lob'], 'Python': ['size', 'face', 'fair', 'qa', 'hrp'],
+      'XGBoost': ['fair'], 'Streamlit': ['size', 'fair'], 'LLMs (Ollama)': ['qa'], 'BM25 retrieval': ['qa'], 'Neo4j': ['qa'], 'Clingo (ASP)': ['hrp'], 'MQTT': ['face'], 'Flutter': ['job'], 'Node.js': ['job'], 'MySQL': ['agile'], 'Java': ['agile'], 'Kotlin': ['baby'], 'SQL': ['reddit', 'bloom', 'taxi'],
+      'PyTorch': ['face', 'fair'], 'scikit-learn': ['size', 'fair'], 'pandas': ['size'], 'MTCNN': ['face'], 'FaceNet': ['face'],
       'Apache Spark': ['taxi'], 'Hadoop and MapReduce': ['mapr'], 'PostgreSQL': ['reddit'], 'MongoDB': ['job'],
       'AWS EC2': ['face'], 'AWS S3': ['face'], 'AWS SQS': ['face'], 'AWS Lambda': ['face'], 'IoT Greengrass': ['face'],
-      'Docker': ['taxi'], 'CMake': ['lob'], 'FastAPI': ['size'], 'Javalin': ['agile'], 'JUnit 5': ['agile'],
-      'UML': ['agile', 'plan'], 'Git': ['lob', 'size', 'face', 'baby'], 'Agile and Scrum': ['agile', 'plan'], 'Android': ['baby'], 'Jetpack Compose': ['baby'], 'MVVM': ['baby']
+      'Docker': ['taxi'], 'CMake': ['lob'], 'FastAPI': ['size', 'qa'], 'Javalin': ['agile'], 'JUnit 5': ['agile'],
+      'UML': ['agile', 'plan'], 'Git': ['lob', 'size', 'face', 'baby', 'fair', 'qa', 'hrp'], 'Agile and Scrum': ['agile', 'plan'], 'Android': ['baby'], 'Jetpack Compose': ['baby'], 'MVVM': ['baby']
     };
-    var NOTE = { 'JaCoCo': 'Used in a SER 515 testing lab (coursework), so there is no project card for it.' };
-    var panel = document.createElement('div');
-    panel.className = 'skill-links'; panel.id = 'skill-links'; panel.setAttribute('aria-live', 'polite'); panel.hidden = true;
-    grid.parentNode.insertBefore(panel, grid.nextSibling);
+    var sbtns = document.querySelectorAll('#skill-filters button');
+    var pbtns = document.querySelectorAll('#project-filters button');
+    var quiet = false;
     function card(key) {
       var all = rows.querySelectorAll('.card');
       for (var i = 0; i < all.length; i++) {
@@ -730,42 +804,29 @@
       }
       return null;
     }
-    function jump(key) {
-      var all = document.querySelector('#project-filters button[data-f="all"]');
-      if (all && all.getAttribute('aria-pressed') !== 'true') all.click();
-      var c = card(key); if (!c) return;
-      document.getElementById('work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      setTimeout(function () {
-        rows.scrollTo({ left: Math.max(0, c.offsetLeft - rows.offsetLeft - 8), behavior: reduce ? 'auto' : 'smooth' });
-        c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
-        setTimeout(function () { c.classList.remove('flash'); }, 2200);
-      }, reduce ? 0 : 450);
-    }
-    function pick(el) {
-      var name = el.querySelector('strong').textContent, was = el.classList.contains('sel');
-      grid.querySelectorAll('.skill').forEach(function (s) { s.classList.remove('sel'); s.setAttribute('aria-pressed', 'false'); });
-      if (was) { panel.hidden = true; return; }
-      el.classList.add('sel'); el.setAttribute('aria-pressed', 'true');
-      var keys = M[name] || [];
-      panel.innerHTML = '';
-      var t = document.createElement('span'); t.className = 'sl-title';
-      t.textContent = keys.length ? name + ' was used in:' : name + ': ' + (NOTE[name] || 'no project card for this skill yet.');
-      panel.appendChild(t);
-      keys.forEach(function (k) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'sl-chip';
-        var c = card(k); b.textContent = c ? c.querySelector('h3').textContent : P[k];
-        b.addEventListener('click', function () { jump(k); });
-        panel.appendChild(b);
+    function syncRail() { rows.scrollLeft = 0; rows.dispatchEvent(new Event('scroll')); }
+    sbtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (quiet) return;
+        var cat = b.getAttribute('data-s'), set = [];
+        grid.querySelectorAll('.skill').forEach(function (s) {
+          if (cat !== 'all' && s.getAttribute('data-cat') !== cat) return;
+          (M[s.querySelector('strong').textContent] || []).forEach(function (k) { var c = card(k); if (c && set.indexOf(c) < 0) set.push(c); });
+        });
+        rows.querySelectorAll('.card').forEach(function (c) {
+          var show = cat === 'all' || set.indexOf(c) >= 0;
+          c.hidden = !show;
+          if (show && !reduce) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+        });
+        pbtns.forEach(function (x) { x.setAttribute('aria-pressed', cat === 'all' && x.getAttribute('data-f') === 'all' ? 'true' : 'false'); });
+        syncRail();
       });
-      panel.hidden = false;
-    }
-    grid.querySelectorAll('.skill').forEach(function (s) {
-      s.setAttribute('tabindex', '0'); s.setAttribute('role', 'button'); s.setAttribute('aria-pressed', 'false');
-      s.addEventListener('click', function () { pick(s); });
-      s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(s); } });
     });
-    document.querySelectorAll('#skill-filters button, .skill-filters button').forEach(function (b) {
-      b.addEventListener('click', function () { panel.hidden = true; grid.querySelectorAll('.skill').forEach(function (s) { s.classList.remove('sel'); }); });
+    pbtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var all = document.querySelector('#skill-filters button[data-s="all"]');
+        quiet = true; if (all) all.click(); quiet = false;
+      });
     });
   })();
 
